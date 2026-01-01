@@ -9,12 +9,17 @@ namespace PretiaEditor
 
         public static string RandomString(int length)
         {
-            string str = "";
-            for(int i=0; i<length; i++)
+            var result = new char[length];
+            using (var rng = new RNGCryptoServiceProvider())
             {
-                str += GLYPHS[Random.Range(0, GLYPHS.Length)];
+                var bytes = new byte[length];
+                rng.GetBytes(bytes);
+                for (var i = 0; i < length; i++)
+                {
+                    result[i] = GLYPHS[bytes[i] % GLYPHS.Length];
+                }
             }
-            return str;
+            return new string(result);
         }
         
         public static byte[] CalculateSHA256(byte[] data)
