@@ -14,15 +14,28 @@ namespace Pretia
         public UnityEvent<Vector3> OnTapPosition;
 
         private bool _active = false;
+        private Camera _mainCamera;
+
+        private void Start()
+        {
+            _mainCamera = Camera.main;
+            if (_mainCamera == null)
+            {
+                Debug.LogError("OnTapTrigger requires a camera tagged as MainCamera in the scene.");
+                enabled = false;
+            }
+        }
 
         private void OnMouseDown()
         {
+            if (_mainCamera == null) return;
+
             _active = !_active;
             OnTap?.Invoke(_active);
 
             if (OnTapPosition != null && OnTapPosition.GetPersistentEventCount() > 0)
             {
-                if (Physics.Raycast(Camera.main.ScreenPointToRay(Input.mousePosition), out RaycastHit hit))
+                if (Physics.Raycast(_mainCamera.ScreenPointToRay(Input.mousePosition), out RaycastHit hit))
                 {
                     OnTapPosition.Invoke(hit.point);
                 }
