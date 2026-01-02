@@ -41,7 +41,7 @@ namespace PretiaEditor
         public static void Logout(bool setStatus = true)
         {
             _token = null;
-            EditorPrefs.SetString("API_TOKEN", null);
+            EditorPrefs.DeleteKey("API_TOKEN");
             if (setStatus)
                 _status = "Logged out";
         }
